@@ -243,10 +243,13 @@ html[data-theme="dark"] {
   }
 }
 
-// Body text at regular weight. al_folio_core sets Roboto Light (300), which is
-// thin on Windows and low-resolution screens; its rule sits in a Tailwind
-// cascade layer, so this unlayered rule wins. Headings stay light.
+// Site font: Nunito Sans, loaded by third_party_libraries.google_fonts in
+// _config.yml, with system fonts while it loads. Body text at regular weight:
+// al_folio_core sets Roboto Light (300), which is thin on Windows and
+// low-resolution screens. Its rule sits in a Tailwind cascade layer, so this
+// unlayered rule wins. Headings inherit the family and stay light.
 body {
+  font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 400;
 }
 
