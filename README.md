@@ -14,16 +14,22 @@ Source of [artemtsikiridis.com](https://artemtsikiridis.com), built with the [al
 | Service page | `_pages/service.md`: one `- **Venue**: years` bullet per venue; keep the `{: .service-cols}` line directly under each list (it gives the two columns and the line above the list's heading) |
 | PDFs (papers, posters, theses) | `assets/pdf/` |
 | Profile photo | `assets/img/prof_pic.jpg` (the 480/800/1400px WebP versions are generated at build time) |
-| Profile links (ORCID, Scholar, LinkedIn, DBLP) | `_data/socials.yml` |
-| Name, URL, site-wide switches | `_config.yml` |
-| Colours and small style additions (University of Warsaw palette, navy navigation bar, publication tags, gold award button, service columns) | `_sass/_themes.scss` (local override of the file shipped in `al_folio_core`; after editing it, run the `overrides accept` command below) |
+| Profile links (ORCID, Scholar, LinkedIn, DBLP, arXiv) | `_data/socials.yml` |
+| Browser-tab icon and iPhone home-screen icon | `assets/img/favicon.svg` (`icon` in `_config.yml`) and `assets/apple-touch-icon.png` (180×180, the same design with square corners; iOS rounds them) |
+| Name, URL, site description (shown in search results and link previews), site-wide switches | `_config.yml` |
+| Colours and small style additions (University of Warsaw palette, navy navigation bar, link colours, dark mode, publication tags, gold award button, service columns) | `_sass/_themes.scss` (local override of the file shipped in `al_folio_core`; after editing it, run the `overrides accept` command below) |
 
 ## Workflow
 
 1. Work on a branch: `git switch -c <name>`.
-2. Preview locally with Docker: `docker compose up`, then open <http://localhost:8080>. Run `docker compose pull` first after an al-folio upgrade.
+2. Preview locally with Docker: `docker compose up`, then open <http://localhost:8080>. Run `docker compose pull` first after an al-folio upgrade. The preview reloads after content and style edits, but not after `_config.yml` edits: run `docker compose restart` for those.
 3. When happy: `git switch master && git pull && git merge --no-ff <name> && git push origin master`.
 4. The push to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to the `gh-pages` branch. Pushing any other branch deploys nothing.
+
+Two things run on their own:
+
+- Dependabot (`.github/dependabot.yml`) opens pull requests for new versions of the al-folio gems (weekly, one pull request) and of the GitHub Actions (monthly). Each runs the build without deploying. Before merging one that bumps `al_folio_core`, check out its branch and run the overrides audit below.
+- On the first of each month, `.github/workflows/broken-links.yml` checks every link on the published site and opens (or updates) an issue labelled `broken-links` if any are broken. Run it at any time with `gh workflow run broken-links.yml`.
 
 ## Upgrading al-folio
 

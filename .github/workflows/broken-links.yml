@@ -1,0 +1,63 @@
+# Monthly check of every link on the published site (the gh-pages branch, as
+# built by deploy.yml): DOIs, arXiv, conference pages, coauthors' homepages.
+# When links are broken, it opens an issue labelled "broken-links" with the
+# report, or updates the one already open. Run it by hand with
+#   gh workflow run broken-links.yml
+# deploy.yml ignores changes to this file, so editing it does not redeploy.
+name: Check for broken links
+
+on:
+  schedule:
+    - cron: "0 6 1 * *" # 06:00 UTC on the first day of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the built site 🛎️
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+
+      # Accepted besides 2xx: 403 and 999 (publishers and LinkedIn refuse
+      # automated requests to pages that exist) and 429 (rate limiting).
+      - name: Check links 🔗
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          args: >-
+            --root-dir ${{ github.workspace }}
+            --user-agent 'curl/7.54'
+            --max-retries 3
+            --retry-wait-time 5
+            --accept '100..=103,200..=299,403,429,999'
+            --exclude 'scholar\.google\.com'
+            --exclude 'fonts\.gstatic\.com'
+            --exclude-path 'assets/'
+            --no-progress
+            './**/*.html'
+
+      - name: Find an open report 🔎
+        id: open-issue
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label broken-links --state open \
+            --limit 1 --json number --jq '.[0].number // empty' || true)
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the issue 📝
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: Broken links on the site
+          content-filepath: ./lychee/out.md
+          labels: broken-links
+          issue-number: ${{ steps.open-issue.outputs.number }}
