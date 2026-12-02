@@ -1,0 +1,24 @@
+# Dependabot opens pull requests for new versions of
+# - the al-folio gems (al_*), weekly, all in one pull request;
+# - the GitHub Actions used by the workflows, monthly.
+# Each pull request runs the build in deploy.yml without deploying, so a
+# broken update shows up before it is merged. When one bumps al_folio_core,
+# run the overrides audit (README, "Upgrading al-folio") before merging.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: increase # the Gemfile pins exact versions (= x.y.z)
+    allow:
+      - dependency-name: "al_*"
+    groups:
+      al-folio:
+        patterns:
+          - "al_*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

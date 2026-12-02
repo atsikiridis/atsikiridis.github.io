@@ -213,25 +213,48 @@ html[data-theme-setting="light"] {
  * https://promocja.uw.edu.pl/identyfikacja-wizualna/kolorystyka/
  ******************************************************************************/
 
-// Navy links are hard to tell from black text (contrast 2.1:1), so links in
-// running text get a light-blue underline that turns solid on hover.
+// Links in running text (subtitle, bio, news, publication notes) have no
+// underline, so their colour must stand apart from the body text: at least
+// 3:1 against the text and 4.5:1 against the background, in both themes. The
+// navy theme colour reaches only 2.1:1 against black text. The underline
+// appears on hover and keyboard focus. Navbar, headings and publication tags
+// keep --global-theme-color.
+:root {
+  --site-link-color: #0069a0; // 5.95:1 on white, 3.53:1 against black text
+}
+
+html[data-theme="dark"] {
+  --site-link-color: #138fb4; // 4.55:1 on #1c1c1d, 3.05:1 against #e8e8e8 text
+}
+
+.post .post-header .desc a,
 .post article p a:not(.btn),
 .post .news td a,
 .publications .periodical a {
-  text-decoration: underline;
-  text-decoration-color: rgba(0, 146, 206, 0.45);
+  color: var(--site-link-color);
+  text-decoration: none;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 
-  &:hover {
-    text-decoration-color: currentColor;
+  &:hover,
+  &:focus-visible {
+    color: var(--global-hover-color);
+    text-decoration: underline;
   }
 }
 
-// Navigation bar in UW dark blue, as on uw.edu.pl. Scoped to #navbar because
-// the gem's navbar styles are loaded after this file.
+// Body text at regular weight. al_folio_core sets Roboto Light (300), which is
+// thin on Windows and low-resolution screens; its rule sits in a Tailwind
+// cascade layer, so this unlayered rule wins. Headings stay light.
+body {
+  font-weight: 400;
+}
+
+// Navigation bar in UW dark blue, as on uw.edu.pl, in both themes: the dark
+// theme colour (cyan) would give the white navbar text only about 3:1. Scoped
+// to #navbar because the gem's navbar styles are loaded after this file.
 #navbar.navbar {
-  background-color: var(--global-theme-color);
+  background-color: #00447c;
   border-bottom: 0;
   opacity: 1;
 
@@ -257,6 +280,20 @@ html[data-theme-setting="light"] {
 
   .navbar-toggler .icon-bar {
     background-color: #ffffff;
+  }
+
+  // Light/dark toggle: white like the other navbar icons. The gem colours it
+  // with the text colour, which is black on the navy bar in the light theme.
+  #light-toggle,
+  #light-toggle .fa-half-sun-moon::before,
+  #light-toggle .fa-half-sun-moon::after {
+    color: #ffffff;
+  }
+
+  #light-toggle:hover,
+  #light-toggle:hover .fa-half-sun-moon::before,
+  #light-toggle:hover .fa-half-sun-moon::after {
+    color: #9fd6ef;
   }
 }
 
@@ -303,8 +340,9 @@ html[data-theme="dark"] {
 }
 
 // Bold text (**...** in Markdown, and the venue acronyms that
-// _includes/hook/bib.liquid wraps in <strong>) at a clearly bold weight. The
-// body text is light (300), where the default `bolder` only reaches 400.
+// _includes/hook/bib.liquid wraps in <strong>) at a clearly bold weight, set
+// explicitly rather than relying on the default `bolder`, which depends on the
+// weight of the surrounding text.
 .post article strong,
 .post article b {
   font-weight: 700;
