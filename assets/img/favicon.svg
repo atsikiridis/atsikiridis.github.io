@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- "AT" monogram for the browser tab, white on UW dark blue (Pantone 295).
+       The letters are stroked paths, so the icon needs no font. -->
+  <clipPath id="baseline">
+    <rect width="64" height="47" />
+  </clipPath>
+  <rect width="64" height="64" rx="12" fill="#00447c" />
+  <g fill="none" stroke="#ffffff" stroke-width="6" transform="translate(1 0)">
+    <!-- A: the legs run past the baseline and are clipped flat -->
+    <path d="M9.4 50 L21.5 17 L33.6 50" stroke-linejoin="bevel" clip-path="url(#baseline)" />
+    <path d="M14.2 37 H28.8" stroke-width="5" />
+    <!-- T -->
+    <path d="M34 19 H55 M44.5 19 V47" />
+  </g>
+</svg>
