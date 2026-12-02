@@ -6,5 +6,12 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _sass/_themes.scss
     upstream_sha256: b581e43dcfbf21c14f388e2b585474c886fad62f6b5a0444f7832e7f69745f1f
-    local_sha256: e9bb3239ec14fca4116c5df2efe2f09787dcc146c135a7064dbf62a0e5d0f318
+    local_sha256: 187665cb7c423227c7041957d61d471d7d50b7dc471641c93130da49b21b209e
+    acknowledged_at: '2026-12-02'
+  assets/js/theme.js:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: assets/js/theme.js
+    upstream_sha256: a1a07af6a468a10fc06ff3cf71d30b1b38ae8dc81674e8448c978080bbb78b81
+    local_sha256: 9d0ee856dbdd3101ce303c6b8ca39a74e3ebd16cd55b66fb0aca808667eeaed8
     acknowledged_at: '2026-12-02'

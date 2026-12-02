@@ -17,6 +17,8 @@ Source of [artemtsikiridis.com](https://artemtsikiridis.com), built with the [al
 | Profile links (ORCID, Scholar, LinkedIn, DBLP, arXiv) | `_data/socials.yml` |
 | Browser-tab icon and iPhone home-screen icon | `assets/img/favicon.svg` (`icon` in `_config.yml`) and `assets/apple-touch-icon.png` (180×180, the same design with square corners; iOS rounds them) |
 | Name, URL, site description (shown in search results and link previews), site-wide switches | `_config.yml` |
+| Font (Nunito Sans) | loaded by `third_party_libraries.google_fonts` in `_config.yml`, applied by the `body` rule in `_sass/_themes.scss` |
+| Light theme as the default (visitors can still switch to dark or to their system setting) | `assets/js/theme.js` (local override of the file shipped in `al_folio_core`; the only change is the fallback in `determineThemeSetting`, `"light"` instead of `"system"`) |
 | Colours and small style additions (University of Warsaw palette, navy navigation bar, link colours, dark mode, publication tags, gold award button, service columns) | `_sass/_themes.scss` (local override of the file shipped in `al_folio_core`; after editing it, run the `overrides accept` command below) |
 
 ## Workflow
@@ -40,8 +42,11 @@ docker compose exec jekyll bundle exec al-folio upgrade audit
 docker compose exec jekyll bundle exec al-folio upgrade overrides audit
 ```
 
-The second command reports when a newer `al_folio_core` has changed the file that `_sass/_themes.scss` overrides; `.al-folio-overrides.yml` records the version last reviewed. After reviewing, or after editing `_sass/_themes.scss` yourself, record the current version with:
+The second command reports when a newer `al_folio_core` has changed a file that the site overrides (`_sass/_themes.scss`, `assets/js/theme.js`); `.al-folio-overrides.yml` records the version last reviewed. After reviewing, or after editing an override yourself, record the current version with:
 
 ```bash
 docker compose exec jekyll bundle exec al-folio upgrade overrides accept _sass/_themes.scss
+docker compose exec jekyll bundle exec al-folio upgrade overrides accept assets/js/theme.js
 ```
+
+For `assets/js/theme.js`, reviewing means copying the new upstream file and making the one-line change again.
