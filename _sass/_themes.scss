@@ -270,6 +270,30 @@ html[data-theme-setting="light"] {
   font-size: 0.75rem;
 }
 
+// Publication tags coloured by kind. C (conference), D (thesis) and W
+// (workshop) keep the theme colour; J (journal) and M (working paper) get
+// their own. _includes/hook/bib.liquid marks each entry with its tag's
+// letter. The light-mode colours are UW light blue and UW grey (Pantone 424),
+// darkened so the white tag text keeps a 4.5:1 contrast; in dark mode the
+// tag text is dark, so the colours are light.
+:root {
+  --pub-journal-color: #0077a8;
+  --pub-manuscript-color: #6b6d70;
+}
+
+html[data-theme="dark"] {
+  --pub-journal-color: #7cc6e8;
+  --pub-manuscript-color: #b1b3b6; // UW grey, Pantone 422
+}
+
+.publications ol.bibliography li:has(.pub-kind[data-kind="J"]) .abbr abbr.badge {
+  background-color: var(--pub-journal-color);
+}
+
+.publications ol.bibliography li:has(.pub-kind[data-kind="M"]) .abbr abbr.badge {
+  background-color: var(--pub-manuscript-color);
+}
+
 // Publications page: section headings (working papers, journal publications,
 // ...) in UW dark blue and left-aligned like the other headings. The gem draws
 // them right-aligned in the divider colour, 10% black.
