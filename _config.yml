@@ -32,7 +32,14 @@ repo_theme_dark: dark # https://github.com/stats-organization/github-stats-exten
 # `user@host` and no `mailto:` for harvesters to scrape, and clicking one copies
 # it to the clipboard instead of opening a mail client.
 # See "Protecting email addresses from scrapers" in docs/CUSTOMIZE.md.
-protect_email: false
+# On for this site. The theme does not run the two addresses on the about page
+# through the plugin (the profile block is front matter, the MSc note is
+# hand-written), so _pages/about.md writes them in the plugin's markup,
+# <a href="#" class="al-email-protect" data-eu="user" data-ed="host">, and
+# shows the address as user<span class="email-at"></span>host, where the "@"
+# comes from CSS (_sass/_themes.scss). If this is switched off, turn those
+# back into mailto: links.
+protect_email: true
 
 # Off by default: the free public github-profile-trophy instance is disabled
 # (its Vercel deployment answers HTTP 402 / DEPLOYMENT_DISABLED), so every trophy

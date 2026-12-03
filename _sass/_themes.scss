@@ -397,6 +397,19 @@ html[data-theme="dark"] {
   margin-top: 2rem;
 }
 
+// Email addresses written for al_email_protect (protect_email in _config.yml).
+// The "@" comes from CSS, so the HTML holds no user@host string for
+// harvesters, and the address reads as usual instead of the plugin's
+// "user [at] host [dot] ...", which wraps under the photo. The gem colours
+// every span with the text colour, so the "@" inherits the link's instead.
+.email-at {
+  color: inherit;
+
+  &::before {
+    content: "@";
+  }
+}
+
 // Contact lines under the photo, one per line at every width. The gem sets
 // them as inline blocks, so short lines run together on phones.
 .post .profile .more-info p {

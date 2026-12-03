@@ -9,7 +9,7 @@ profile:
   image: prof_pic.jpg
   image_circular: true # crops the image to make it circular
   more_info: >
-    <p><a href="mailto:a.tsikiridis@uw.edu.pl">a.tsikiridis@uw.edu.pl</a></p>
+    <p><a href="#" class="al-email-protect" data-eu="a.tsikiridis" data-ed="uw.edu.pl">a.tsikiridis<span class="email-at"></span>uw.edu.pl</a></p>
     <p>Room 4310</p>
     <p>ul. Banacha 2</p>
     <p>02-097 Warsaw, Poland</p>
@@ -32,4 +32,4 @@ Previously, I was a postdoctoral researcher at the [School of Computation, Infor
 
 I enjoy working on problems at the intersection of computer science and economics, with a particular interest in algorithmic mechanism design, auctions, and online algorithms.
 
-**MSc theses:** If you are an MSc student at MIMUW and would like to work with me on your thesis, feel free to [get in touch](mailto:a.tsikiridis@uw.edu.pl).
+**MSc theses:** If you are an MSc student at MIMUW and would like to work with me on your thesis, feel free to <a href="#" class="al-email-protect" data-eu="a.tsikiridis" data-ed="uw.edu.pl">get in touch</a>.
