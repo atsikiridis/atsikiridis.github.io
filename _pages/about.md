@@ -10,6 +10,7 @@ profile:
   image_circular: true # crops the image to make it circular
   more_info: >
     <p><a href="mailto:a.tsikiridis@uw.edu.pl">a.tsikiridis@uw.edu.pl</a></p>
+    <p>Room 4310</p>
     <p>ul. Banacha 2</p>
     <p>02-097 Warsaw, Poland</p>
 
