@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper with Martin Bichler and Rilind Sahitaj, "On the Convergence of First-Order Methods in Signaling Games", has been accepted to [NeurIPS 2026](https://neurips.cc)!
+Our paper with Rilind Sahitaj and Martin Bichler, "On the Convergence of First-Order Methods in Signaling Games", has been accepted to [NeurIPS 2026](https://neurips.cc)!
