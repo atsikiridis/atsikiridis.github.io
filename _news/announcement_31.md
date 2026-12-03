@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper with Argyrios Deligkas, Eduard Eiben, Sophie Klumper, and Guido Schäfer, "The Impact of Outliers on Strategic Facility Location", has been accepted to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/)!
+Our paper with Argyris Deligkas, Eduard Eiben, Sophie Klumper, and Guido Schäfer, "The Impact of Outliers on Strategic Facility Location", has been accepted to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/)!

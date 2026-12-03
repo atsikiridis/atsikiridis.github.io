@@ -2,10 +2,17 @@
 ---
 
 % Publications of Artem Tsikiridis, newest first.
-% The publications page groups them by entry type (unpublished, article,
-% inproceedings, phdthesis/mastersthesis); "keywords = {other}" moves an
-% entry to the "other" section. Entries with "selected = {true}" also appear
-% on the home page. Bibliographic data from Crossref and arXiv.
+% The publications page groups them by entry type: unpublished (working
+% papers), article and inproceedings together in file order (publications),
+% phdthesis/mastersthesis (theses); "keywords = {other}" moves an entry to the
+% "other" section. Keep the file newest first, journals and conferences
+% interleaved by date, since that is the order the publications list shows.
+% Entries with "selected = {true}" also appear on the home page.
+% Bibliographic data from Crossref and arXiv.
+% Authors are in alphabetical order, as in TCS, and the publications page says
+% so. A paper ordered by contribution gets a note saying so, and a * after a
+% surname marks equal contribution (the theme superscripts it on the page and
+% drops it from the Bib export).
 % abbr holds the publication tag, numbered per type with the newest highest:
 % M = working papers (manuscripts), J = journal, C = conference, D = theses,
 % W = workshop (other). A new conference paper gets the next C number.
@@ -35,13 +42,14 @@
 
 % ---------------------------------------------------------------- 2026
 
-@inproceedings{bichler2026signaling,
+@inproceedings{sahitaj2026signaling,
   title       = {On the Convergence of First-Order Methods in Signaling Games},
-  author      = {Bichler, Martin and Sahitaj, Rilind and Tsikiridis, Artem},
+  author      = {Sahitaj*, Rilind and Tsikiridis*, Artem and Bichler, Martin},
   booktitle   = {40th Annual Conference on Neural Information Processing Systems (NeurIPS)},
   year        = {2026},
   abbr        = {C11},
   arxiv       = {2611.10619},
+  note        = {Authors in order of contribution. <sup>*</sup>Equal contribution.},
   selected    = {true},
   bibtex_show = {true},
 }
@@ -100,7 +108,6 @@
   doi             = {10.1016/j.artint.2025.104426},
   abbr            = {J3},
   arxiv           = {2407.15261},
-  video           = {https://vimeo.com/1030373063/4ec4ecc7bb},
   note            = {Talk at the Dutch Seminar on Optimization. Supersedes the <a href="/publications/#amanatidis2024pandora">WINE 2024 paper</a> and <a href="https://ojs.aaai.org/index.php/AAAI/article/view/30015">this AAAI 2024 paper</a> of Ben, Federico, Michal and Tomer.},
   selected        = {true},
   bibtex_show     = {true},
@@ -146,7 +153,6 @@
   doi         = {10.1007/978-3-032-08560-3_28},
   abbr        = {C7},
   arxiv       = {2407.15261},
-  video       = {https://vimeo.com/1030373063/4ec4ecc7bb},
   note        = {Talk at the Dutch Seminar on Optimization. Superseded by the <a href="/publications/#amanatidis2025pandora">Artificial Intelligence paper</a>.},
   bibtex_show = {true},
 }
@@ -257,6 +263,7 @@
   year      = {2018},
   abbr      = {W1},
   pdf       = {swh.pdf},
+  note      = {Authors in order of contribution.},
   keywords  = {other},
 }
 

@@ -334,12 +334,18 @@ html[data-theme="dark"] {
   background-color: var(--pub-manuscript-color);
 }
 
-// Publications page: section headings (working papers, journal publications,
-// ...) in UW dark blue and left-aligned like the other headings. The gem draws
-// them right-aligned in the divider colour, 10% black.
+// Publications page: section headings (working papers, publications, ...) in
+// UW dark blue and left-aligned like the other headings. The gem draws them
+// right-aligned in the divider colour, 10% black.
 .post .publications h2.bibliography {
   color: var(--global-theme-color);
   text-align: left;
+}
+
+// Publications page: the author-order note above the lists, in smaller type.
+// _pages/publications.md gives the paragraph this class.
+.post .pub-order-note {
+  font-size: 0.875rem;
 }
 
 // Bold text (**...** in Markdown, and the venue acronyms that
